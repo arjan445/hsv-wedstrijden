@@ -250,7 +250,7 @@ function hsv_conflicts( $e ) {
  *                    intern (bool: ook interne items, standaard niet).
  */
 function hsv_get_wedstrijden( $args = array() ) {
-	$a = wp_parse_args( $args, array( 'when' => 'upcoming', 'limit' => -1, 'discipline' => '', 'soort' => '', 'locatie' => '', 'year' => '', 'with_uitslagen' => false, 'only_wedstrijden' => false, 'intern' => false ) );
+	$a = wp_parse_args( $args, array( 'when' => 'upcoming', 'limit' => -1, 'discipline' => '', 'soort' => '', 'locatie' => '', 'year' => '', 'with_uitslagen' => false, 'with_lists' => '', 'only_wedstrijden' => false, 'intern' => false ) );
 	$q = array(
 		'post_type'      => 'hsv_wedstrijd',
 		'post_status'    => 'publish',
@@ -280,8 +280,8 @@ function hsv_get_wedstrijden( $args = array() ) {
 	if ( $a['year'] ) {
 		$q['meta_query'][] = array( 'key' => '_hsv_start', 'value' => array( $a['year'] . '-01-01', $a['year'] . '-12-31' ), 'compare' => 'BETWEEN', 'type' => 'DATE' );
 	}
-	if ( $a['with_uitslagen'] ) {
-		$ids = hsv_wedstrijd_ids_with( 'hsv_uitslag' );
+	if ( $a['with_uitslagen'] || $a['with_lists'] ) {
+		$ids = hsv_wedstrijd_ids_with( $a['with_lists'] ? $a['with_lists'] : 'hsv_uitslag' );
 		if ( ! $ids ) {
 			return array();
 		}
@@ -306,6 +306,19 @@ function hsv_get_month_wedstrijden( $ym, $discipline = '', $soort = '', $locatie
 		} ) );
 	}
 	return $posts;
+}
+
+/**
+ * URL van het overzicht van startlijsten of uitslagen.
+ * Startlijsten: de pagina "startlijsten" (met [hsv_startlijsten]) als die bestaat, anders de agenda.
+ */
+function hsv_lists_overview_url( $type ) {
+	if ( 'hsv_uitslag' === $type ) {
+		return get_post_type_archive_link( 'hsv_uitslag' );
+	}
+	$page = get_page_by_path( 'startlijsten' );
+	$url  = $page && 'publish' === $page->post_status ? get_permalink( $page ) : get_post_type_archive_link( 'hsv_wedstrijd' );
+	return apply_filters( 'hsv_startlijsten_url', $url );
 }
 
 /** IDs van wedstrijden waar minstens één startlijst/uitslag aan hangt. */

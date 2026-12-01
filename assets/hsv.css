@@ -263,3 +263,16 @@ a.hsv-busy:hover { background: #eef2e6; }
 	.hsv-fc-item-time { flex-basis: 100%; }
 	.hsv-fc-item-arrow { display: none; }
 }
+
+/* Startlijsten-overzicht en pagina Wedstrijden */
+.hsv-lists-block + .hsv-lists-block { margin-top: 40px; }
+.hsv-block-title { font-size: 26px; margin: 0 0 8px; padding-bottom: 8px; border-bottom: 3px solid var(--hsv-accent); display: inline-block; }
+.hsv-lists-block .hsv-toolbar { margin: 12px 0 4px; }
+.hsv-overzicht { display: flex; flex-direction: column; gap: 48px; }
+.hsv-ov-head { display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: space-between; align-items: baseline; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 3px solid var(--hsv-accent); }
+.hsv-ov-head h2 { margin: 0; font-size: 26px; }
+.hsv-ov-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+.hsv-ov-cols .hsv-result-items { margin-left: 0; }
+.hsv-ov-cols .hsv-result-head .hsv-date { flex-basis: 64px; width: 64px; height: 64px; }
+.hsv-ov-cols .hsv-result-group:first-of-type { padding-top: 8px; }
+@media (max-width: 860px) { .hsv-ov-cols { grid-template-columns: 1fr; } }

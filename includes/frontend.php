@@ -126,6 +126,8 @@ add_action( 'wp_head', function () {
  * Shortcodes
  * [hsv_agenda aantal="5" discipline="springen" soort="knhs-wedstrijd" locatie="grote-hal" wedstrijden="ja"]
  * [hsv_uitslagen aantal="3"]   laatste wedstrijden met uitslag
+ * [hsv_startlijsten weergave="alles|actueel|historie"]   actuele startlijsten en eerdere per jaar
+ * [hsv_wedstrijden_overzicht aantal="6" uitslagen="5"]  komende wedstrijden, startlijsten en uitslagen
  * ---------------------------------------------------------------- */
 add_shortcode( 'hsv_agenda', function ( $atts ) {
 	$a = shortcode_atts( array( 'aantal' => 5, 'discipline' => '', 'soort' => '', 'locatie' => '', 'wedstrijden' => 'nee' ), $atts );
@@ -149,4 +151,15 @@ add_shortcode( 'hsv_agenda', function ( $atts ) {
 add_shortcode( 'hsv_uitslagen', function ( $atts ) {
 	$a = shortcode_atts( array( 'aantal' => 3 ), $atts );
 	return '<div class="hsv">' . hsv_render( 'parts/laatste-uitslagen.php', array( 'limit' => (int) $a['aantal'] ) ) . '</div>';
+} );
+
+add_shortcode( 'hsv_startlijsten', function ( $atts ) {
+	$a = shortcode_atts( array( 'weergave' => 'alles' ), $atts );
+	$w = in_array( $a['weergave'], array( 'alles', 'actueel', 'historie' ), true ) ? $a['weergave'] : 'alles';
+	return '<div class="hsv hsv-results">' . hsv_render( 'parts/startlijsten-overzicht.php', array( 'weergave' => $w ) ) . '</div>';
+} );
+
+add_shortcode( 'hsv_wedstrijden_overzicht', function ( $atts ) {
+	$a = shortcode_atts( array( 'aantal' => 6, 'uitslagen' => 5 ), $atts );
+	return '<div class="hsv">' . hsv_render( 'parts/overzicht.php', array( 'aantal' => max( 1, (int) $a['aantal'] ), 'uitslagen' => max( 1, (int) $a['uitslagen'] ) ) ) . '</div>';
 } );

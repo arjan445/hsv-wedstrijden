@@ -54,3 +54,8 @@ Agenda-items krijgen automatisch de begindatum in hun adres: `/agenda/springclin
 - Helpers: `hsv_get_wedstrijden()` (o.a. `only_wedstrijden`, `locatie`, `intern`), `hsv_get_range()`, `hsv_conflicts()`, `hsv_get_locaties()`, `hsv_wedstrijd()`, `hsv_get_lists()`, `hsv_list_item()`, `hsv_template()`, `hsv_ical_url()`.
 - Filters: `hsv_default_location` (standaardlocatie), `hsv_agenda_intro` (tekst boven de agenda). Actie: `hsv_wedstrijd_sidebar`.
 - Opmaak: CSS-variabelen op `.hsv` (`--hsv-primary`, `--hsv-accent`, `--hsv-font-ui`, …).
+
+## Startlijsten en wedstrijdoverzicht (1.5.0)
+
+- `[hsv_startlijsten]` – actuele startlijsten (lopende/komende wedstrijden) en eerdere startlijsten per jaar. `weergave="actueel"` of `"historie"` voor één deel. Zet dit op de pagina **startlijsten**; het overzicht linkt daar automatisch naartoe.
+- `[hsv_wedstrijden_overzicht aantal="6" uitslagen="5"]` – komende wedstrijden, actuele startlijsten en laatste uitslagen (voor de pagina **wedstrijden**).
