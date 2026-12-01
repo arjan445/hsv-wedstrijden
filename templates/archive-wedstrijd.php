@@ -12,16 +12,6 @@ $keep   = array(
 	'maand'    => 'maand' === $s['view'] ? $s['ym'] : '',
 );
 $filter = array( 'discipline' => $s['disc'], 'soort' => $s['soort'], 'locatie' => $s['locatie'] );
-$disc_t = get_terms( array( 'taxonomy' => 'hsv_discipline', 'hide_empty' => true ) );
-$sort_t = get_terms( array( 'taxonomy' => 'hsv_soort', 'hide_empty' => true ) );
-$loc_t  = hsv_get_locaties( true );
-
-/* Link die één filter aan/uit zet en de rest bewaart. */
-$toggle = function ( $key, $value ) use ( $keep, $filter ) {
-	$f         = $filter;
-	$f[ $key ] = ( $filter[ $key ] === $value ) ? '' : $value;
-	return hsv_agenda_url( array_merge( $keep, $f ) );
-};
 ?>
 <div class="hsv hsv-agenda">
 	<div class="hsv-wrap">
@@ -35,24 +25,7 @@ $toggle = function ( $key, $value ) use ( $keep, $filter ) {
 
 		<div class="hsv-toolbar">
 			<?php if ( 'bezetting' !== $s['view'] ) : ?>
-				<nav class="hsv-filters" aria-label="Filter">
-					<a class="hsv-chip<?php echo ! array_filter( $filter ) ? ' is-active' : ''; ?>" href="<?php echo hsv_agenda_url( $keep ); // phpcs:ignore ?>">Alles</a>
-					<?php foreach ( is_wp_error( $disc_t ) ? array() : $disc_t as $t ) : ?>
-						<a class="hsv-chip<?php echo $s['disc'] === $t->slug ? ' is-active' : ''; ?>" href="<?php echo $toggle( 'discipline', $t->slug ); // phpcs:ignore ?>"><?php echo esc_html( $t->name ); ?></a>
-					<?php endforeach; ?>
-					<?php if ( ! is_wp_error( $sort_t ) && count( $sort_t ) > 1 ) : ?>
-						<span class="hsv-filter-sep" aria-hidden="true"></span>
-						<?php foreach ( $sort_t as $t ) : ?>
-							<a class="hsv-chip<?php echo $s['soort'] === $t->slug ? ' is-active' : ''; ?>" href="<?php echo $toggle( 'soort', $t->slug ); // phpcs:ignore ?>"><?php echo esc_html( $t->name ); ?></a>
-						<?php endforeach; ?>
-					<?php endif; ?>
-					<?php if ( count( $loc_t ) > 1 ) : ?>
-						<span class="hsv-filter-sep" aria-hidden="true"></span>
-						<?php foreach ( $loc_t as $t ) : ?>
-							<a class="hsv-chip is-loc<?php echo $s['locatie'] === $t->slug ? ' is-active' : ''; ?>" href="<?php echo $toggle( 'locatie', $t->slug ); // phpcs:ignore ?>"><?php echo esc_html( $t->name ); ?></a>
-						<?php endforeach; ?>
-					<?php endif; ?>
-				</nav>
+				<?php hsv_template( 'parts/filters.php', array( 'keep' => $keep, 'filter' => $filter ) ); ?>
 			<?php else : ?>
 				<p class="hsv-lead">Wanneer zijn de hal, het buitenparcours en de kantine bezet?</p>
 			<?php endif; ?>
