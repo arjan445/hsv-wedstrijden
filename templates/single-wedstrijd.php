@@ -91,7 +91,8 @@ while ( have_posts() ) :
 		<?php if ( $e['open'] && ( $e['signup_url'] || $e['signup_email'] ) ) : ?>
 			<div class="hsv-sticky-cta">
 				<div><strong>Inschrijving open</strong><?php echo $e['deadline'] ? '<span>tot ' . esc_html( hsv_date( $e['deadline'], 'j F' ) ) . '</span>' : ''; ?></div>
-				<a class="hsv-btn" href="#inschrijven">Inschrijven</a>
+				<?php $signup = hsv_signup_link( $e ); ?>
+				<a class="hsv-btn" href="<?php echo esc_url( $signup[0], array( 'http', 'https', 'mailto' ) ); ?>"<?php echo $signup[1]; // phpcs:ignore ?><?php echo $e['signup_label'] ? ' title="' . esc_attr( $e['signup_label'] ) . '"' : ''; ?>>Inschrijven<?php echo $signup[1] ? ' <span class="hsv-ext" aria-hidden="true">↗</span>' : ''; ?></a>
 			</div>
 		<?php endif; ?>
 	</div>

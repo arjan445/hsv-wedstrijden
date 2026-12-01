@@ -34,13 +34,12 @@ $meta        = array_filter( array( $e['time_label'], $e['voor'], $e['location']
 		<?php if ( $e['now'] && $e['live'] ) : ?>
 			<a class="hsv-btn is-live" href="<?php echo esc_url( $e['live'] ); ?>" target="_blank" rel="noopener">Live uitslagen</a>
 		<?php endif; ?>
-		<?php if ( $has_results ) : ?>
-			<a class="hsv-btn is-ghost" href="<?php echo esc_url( $e['url'] ); ?>#uitslagen">Uitslagen</a>
-		<?php elseif ( $has_start ) : ?>
-			<a class="hsv-btn is-ghost" href="<?php echo esc_url( $e['url'] ); ?>#startlijsten">Startlijsten</a>
+		<?php if ( $has_results || $has_start ) : $t = hsv_lists_button_target( $e, $has_results ? 'hsv_uitslag' : 'hsv_startlijst' ); ?>
+			<a class="hsv-btn is-ghost" href="<?php echo esc_url( $t[0] ); ?>"<?php echo $t[1]; // phpcs:ignore ?>><?php echo $has_results ? 'Uitslagen' : 'Startlijsten'; ?></a>
 		<?php endif; ?>
-		<?php if ( $e['open'] ) : ?>
-			<a class="hsv-btn" href="<?php echo esc_url( $e['url'] ); ?>#inschrijven">Inschrijven</a>
+		<?php $signup = hsv_signup_link( $e ); ?>
+		<?php if ( $signup ) : ?>
+			<a class="hsv-btn" href="<?php echo esc_url( $signup[0], array( 'http', 'https', 'mailto' ) ); ?>"<?php echo $signup[1]; // phpcs:ignore ?><?php echo $e['signup_label'] ? ' title="' . esc_attr( $e['signup_label'] ) . '"' : ''; ?>>Inschrijven<?php echo $signup[1] ? ' <span class="hsv-ext" aria-hidden="true">↗</span>' : ''; ?></a>
 		<?php endif; ?>
 	</div>
 </article>

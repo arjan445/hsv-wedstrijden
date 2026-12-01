@@ -369,6 +369,39 @@ function hsv_list_item( $post ) {
 }
 
 /**
+ * Directe inschrijflink van een wedstrijd: [ href, extra attributen ] of null.
+ * Een webadres opent in een nieuw tabblad, een e-mailadres als mail met onderwerp.
+ */
+function hsv_signup_link( $e ) {
+	if ( ! $e['open'] ) {
+		return null;
+	}
+	if ( $e['signup_url'] ) {
+		return array( $e['signup_url'], ' target="_blank" rel="noopener"' );
+	}
+	if ( $e['signup_email'] ) {
+		return array( 'mailto:' . antispambot( $e['signup_email'] ) . '?subject=' . rawurlencode( 'Inschrijving ' . $e['title'] ), '' );
+	}
+	return null;
+}
+
+/**
+ * Knop "Startlijsten"/"Uitslagen" bij een wedstrijd: bij precies één lijst zonder eigen tekst
+ * of foto's direct naar het bestand of de link, anders naar de wedstrijdpagina.
+ * Geeft [ href, extra attributen ].
+ */
+function hsv_lists_button_target( $e, $type ) {
+	$lists = hsv_get_lists( $e['id'], $type );
+	if ( 1 === count( $lists ) ) {
+		list( $href, $ext ) = hsv_list_item_target( hsv_list_item( $lists[0] ) );
+		if ( $ext ) {
+			return array( $href, ' target="_blank" rel="noopener"' );
+		}
+	}
+	return array( $e['url'] . ( 'hsv_uitslag' === $type ? '#uitslagen' : '#startlijsten' ), '' );
+}
+
+/**
  * Waar een link naar een startlijst/uitslag heen gaat.
  * Zonder eigen tekst en foto's heeft de losse pagina niets toe te voegen: dan direct naar
  * het bestand (of anders de externe link). Geeft [ url, extern (bool) ].
