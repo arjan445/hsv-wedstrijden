@@ -59,3 +59,7 @@ Agenda-items krijgen automatisch de begindatum in hun adres: `/agenda/springclin
 
 - `[hsv_startlijsten]` – actuele startlijsten (lopende/komende wedstrijden) en eerdere startlijsten per jaar. `weergave="actueel"` of `"historie"` voor één deel. Zet dit op de pagina **startlijsten**; het overzicht linkt daar automatisch naartoe.
 - `[hsv_wedstrijden_overzicht aantal="6" uitslagen="5"]` – komende wedstrijden, actuele startlijsten en laatste uitslagen (voor de pagina **wedstrijden**).
+
+## Iconen (1.7.0)
+
+- Iconen zijn Font Awesome-klassen (`fa-solid …`); het thema Paardenvriend laadt Font Awesome. Bij een ander thema: Font Awesome laden of `hsv_icon_html` filteren.

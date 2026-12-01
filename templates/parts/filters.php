@@ -39,7 +39,7 @@ $active = array();
 			<summary>
 				<span class="hsv-dd-label"><?php echo esc_html( $g[0] ); ?></span>
 				<?php if ( $current ) : ?><span class="hsv-dd-value"><?php echo esc_html( $current->name ); ?></span><?php endif; ?>
-				<svg class="hsv-dd-caret" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+				<i class="hsv-dd-caret fa-solid fa-chevron-down" aria-hidden="true"></i>
 			</summary>
 			<div class="hsv-dd-menu">
 				<a class="hsv-dd-item<?php echo $current ? '' : ' is-active'; ?>" href="<?php echo esc_url( $url( $key, '' ) ); ?>"><span class="hsv-dd-mark" aria-hidden="true"></span><?php echo esc_html( $g[1] ); ?></a>
@@ -48,7 +48,7 @@ $active = array();
 					<a class="hsv-dd-item<?php echo $current && $current->term_id === $t->term_id ? ' is-active' : ''; ?>" href="<?php echo esc_url( $url( $key, $t->slug ) ); ?>">
 						<span class="hsv-dd-mark" aria-hidden="true"></span>
 						<?php if ( 'locatie' === $key ) : ?>
-							<svg class="hsv-dd-pin" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>
+							<i class="hsv-dd-pin fa-solid fa-location-dot" aria-hidden="true"></i>
 						<?php else : ?>
 							<span class="hsv-dd-dot" style="background:<?php echo esc_attr( $color ? $color : '#e6e9dc' ); ?>"></span>
 						<?php endif; ?>

@@ -43,9 +43,9 @@ $cells = (int) ceil( ( $offset + $days ) / 7 ) * 7;
 ?>
 <div class="hsv-month" data-hsv-month>
 	<div class="hsv-month-nav">
-		<a class="hsv-icon-btn" href="<?php echo hsv_agenda_url( array_merge( $keep, array( 'maand' => $prev ) ) ); // phpcs:ignore ?>" aria-label="Vorige maand">‹</a>
+		<a class="hsv-icon-btn" href="<?php echo hsv_agenda_url( array_merge( $keep, array( 'maand' => $prev ) ) ); // phpcs:ignore ?>" aria-label="Vorige maand"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>
 		<h2><?php echo esc_html( ucfirst( wp_date( 'F Y', $first, wp_timezone() ) ) ); ?></h2>
-		<a class="hsv-icon-btn" href="<?php echo hsv_agenda_url( array_merge( $keep, array( 'maand' => $next ) ) ); // phpcs:ignore ?>" aria-label="Volgende maand">›</a>
+		<a class="hsv-icon-btn" href="<?php echo hsv_agenda_url( array_merge( $keep, array( 'maand' => $next ) ) ); // phpcs:ignore ?>" aria-label="Volgende maand"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
 	</div>
 	<?php if ( substr( $today, 0, 7 ) !== $ym ) : ?>
 		<p class="hsv-today-link"><a href="<?php echo hsv_agenda_url( array_merge( $keep, array( 'maand' => '' ) ) ); // phpcs:ignore ?>">naar vandaag</a></p>

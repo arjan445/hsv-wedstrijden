@@ -369,18 +369,18 @@ function hsv_list_item( $post ) {
 }
 
 /**
- * Klein lijnicoon als inline SVG (geen emoji: die tekent iOS als plaatje).
- * ext = opent elders (pijl schuin omhoog uit een vierkant), down = downloaden.
+ * Icoon uit Font Awesome (het thema laadt Font Awesome Free).
+ * ext = opent elders, down = downloaden. Aan te passen met de filter hsv_icon_html.
  */
 function hsv_icon( $name ) {
-	$paths = array(
-		'ext'  => '<path d="M14 4h6v6"/><path d="M20 4 11 13"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
-		'down' => '<path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/>',
+	$map = array(
+		'ext'  => 'fa-solid fa-arrow-up-right-from-square',
+		'down' => 'fa-solid fa-download',
+		'pin'  => 'fa-solid fa-location-dot',
+		'down-caret' => 'fa-solid fa-chevron-down',
 	);
-	if ( ! isset( $paths[ $name ] ) ) {
-		return '';
-	}
-	return '<svg class="hsv-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' . $paths[ $name ] . '</svg>';
+	$html = isset( $map[ $name ] ) ? '<i class="hsv-icon ' . $map[ $name ] . '" aria-hidden="true"></i>' : '';
+	return apply_filters( 'hsv_icon_html', $html, $name );
 }
 
 /**

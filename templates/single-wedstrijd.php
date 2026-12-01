@@ -30,18 +30,18 @@ while ( have_posts() ) :
 			<div class="hsv-single-grid">
 				<div class="hsv-single-main">
 					<ul class="hsv-facts">
-						<li><span class="hsv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><?php echo esc_html( ucfirst( hsv_date_label( $e ) ) ); ?><?php echo $e['time_label'] ? ' · ' . esc_html( $e['time_label'] ) : ''; ?></li>
+						<li><span class="hsv-ico" aria-hidden="true"><i class="fa-solid fa-calendar-days"></i></span><?php echo esc_html( ucfirst( hsv_date_label( $e ) ) ); ?><?php echo $e['time_label'] ? ' · ' . esc_html( $e['time_label'] ) : ''; ?></li>
 						<?php if ( $e['locaties'] ) : ?>
-							<li><span class="hsv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></span><?php echo esc_html( hsv_locaties_label( $e ) ); ?></li>
+							<li><span class="hsv-ico" aria-hidden="true"><i class="fa-solid fa-warehouse"></i></span><?php echo esc_html( hsv_locaties_label( $e ) ); ?></li>
 						<?php endif; ?>
 						<?php if ( $location ) : ?>
-							<li><span class="hsv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><a href="https://www.google.com/maps/search/?api=1&amp;query=<?php echo rawurlencode( $location ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $location ); ?></a></li>
+							<li><span class="hsv-ico" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span><a href="https://www.google.com/maps/search/?api=1&amp;query=<?php echo rawurlencode( $location ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $location ); ?></a></li>
 						<?php endif; ?>
 						<?php if ( $e['voor'] ) : ?>
-							<li><span class="hsv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.6-1.7-4.8-4-5.6"/></svg></span><?php echo esc_html( $e['voor'] ); ?></li>
+							<li><span class="hsv-ico" aria-hidden="true"><i class="fa-solid fa-user-group"></i></span><?php echo esc_html( $e['voor'] ); ?></li>
 						<?php endif; ?>
 						<?php if ( $e['deadline'] && ! $e['past'] ) : ?>
-							<li><span class="hsv-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>Inschrijven tot en met <?php echo esc_html( hsv_date( $e['deadline'], 'j F' ) ); ?></li>
+							<li><span class="hsv-ico" aria-hidden="true"><i class="fa-solid fa-clock"></i></span>Inschrijven tot en met <?php echo esc_html( hsv_date( $e['deadline'], 'j F' ) ); ?></li>
 						<?php endif; ?>
 					</ul>
 

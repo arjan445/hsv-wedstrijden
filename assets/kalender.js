@@ -99,7 +99,9 @@
 				if (p.now) { body.appendChild(el('span', 'hsv-status is-now', 'Nu bezig')); }
 				else if (p.open) { body.appendChild(el('span', 'hsv-status is-open', 'Inschrijving open')); }
 				row.appendChild(body);
-				row.appendChild(el('span', 'hsv-fc-item-arrow', '›'));
+				var arrow = el('span', 'hsv-fc-item-arrow');
+				arrow.innerHTML = '<i class="fa-solid fa-chevron-right" aria-hidden="true"></i>';
+				row.appendChild(arrow);
 				list.appendChild(row);
 			});
 			panel.hidden = false;

@@ -46,9 +46,9 @@ $week_label = hsv_date( $monday, 'j M' ) . ' – ' . hsv_date( $sunday, 'j M Y' 
 ?>
 <div class="hsv-occ">
 	<div class="hsv-month-nav">
-		<a class="hsv-icon-btn" href="<?php echo hsv_agenda_url( array( 'weergave' => 'bezetting', 'week' => $prev ) ); // phpcs:ignore ?>" aria-label="Vorige week">‹</a>
+		<a class="hsv-icon-btn" href="<?php echo hsv_agenda_url( array( 'weergave' => 'bezetting', 'week' => $prev ) ); // phpcs:ignore ?>" aria-label="Vorige week"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></a>
 		<h2>Week <?php echo esc_html( gmdate( 'W', strtotime( $monday . ' 12:00:00' ) ) ); ?> <small><?php echo esc_html( $week_label ); ?></small></h2>
-		<a class="hsv-icon-btn" href="<?php echo hsv_agenda_url( array( 'weergave' => 'bezetting', 'week' => $next ) ); // phpcs:ignore ?>" aria-label="Volgende week">›</a>
+		<a class="hsv-icon-btn" href="<?php echo hsv_agenda_url( array( 'weergave' => 'bezetting', 'week' => $next ) ); // phpcs:ignore ?>" aria-label="Volgende week"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></a>
 	</div>
 
 	<?php if ( ! $locs ) : ?>
