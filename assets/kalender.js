@@ -26,6 +26,7 @@
 		var dayFmt = new Intl.DateTimeFormat('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' });
 		var timeFmt = new Intl.DateTimeFormat('nl-NL', { hour: '2-digit', minute: '2-digit' });
 		var selected = null;
+		var autoDay = null;
 
 		function markSelected() {
 			box.querySelectorAll('.fc-daygrid-day.is-selected').forEach(function (c) { c.classList.remove('is-selected'); });
@@ -35,9 +36,39 @@
 			}
 		}
 
-		function showDay(date) {
+		/* Mobiel: in plaats van titels (die passen niet) gekleurde puntjes per dag, zoals in de LAT-app. */
+		function renderDots() {
+			box.querySelectorAll('.hsv-dots').forEach(function (d) { d.remove(); });
+			if (!mobile.matches) { return; }
+			var perDay = {};
+			calendar.getEvents().forEach(function (ev) {
+				var d = new Date(ev.start.getFullYear(), ev.start.getMonth(), ev.start.getDate());
+				var last = ev.end ? new Date(ev.end.getTime() - 1) : ev.start;
+				for (var n = 0; d <= last && n < 62; n++) {
+					var k = ymd(d);
+					(perDay[k] = perDay[k] || []).push(ev.backgroundColor || '#9aa58a');
+					d = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
+				}
+			});
+			Object.keys(perDay).forEach(function (k) {
+				var cell = box.querySelector('.fc-daygrid-day[data-date="' + k + '"] .fc-daygrid-day-frame');
+				if (!cell) { return; }
+				var dots = el('div', 'hsv-dots');
+				perDay[k].slice(0, 3).forEach(function (c) {
+					var i = el('i');
+					i.style.background = c;
+					dots.appendChild(i);
+				});
+				if (perDay[k].length > 3) { dots.appendChild(el('b', null, '+' + (perDay[k].length - 3))); }
+				cell.appendChild(dots);
+				cell.parentNode.classList.add('has-events');
+			});
+		}
+
+		function showDay(date, opts) {
+			opts = opts || {};
 			var key = ymd(date);
-			if (selected === key) { return hideDay(); }
+			if (selected === key && !opts.force) { return hideDay(); }
 			selected = key;
 			var start = new Date(date.getFullYear(), date.getMonth(), date.getDate());
 			var end = new Date(start.getTime() + 864e5);
@@ -73,7 +104,7 @@
 			});
 			panel.hidden = false;
 			markSelected();
-			if (mobile.matches) {
+			if (mobile.matches && !opts.noScroll) {
 				panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 			}
 		}
@@ -116,22 +147,36 @@
 			},
 			datesSet: function (info) {
 				hideDay();
+				// Mobiel: in de huidige maand meteen de activiteiten van vandaag tonen.
+				var now = new Date();
+				autoDay = (mobile.matches && now >= info.view.currentStart && now < info.view.currentEnd) ? now : null;
 				// Maand in de URL en in de filterknoppen bijhouden.
 				var mid = new Date((info.start.getTime() + info.end.getTime()) / 2);
 				var ym = mid.getFullYear() + '-' + String(mid.getMonth() + 1).padStart(2, '0');
 				var url = new URL(window.location.href);
 				url.searchParams.set('maand', ym);
 				window.history.replaceState(null, '', url);
-				document.querySelectorAll('.hsv-agenda .hsv-filters a').forEach(function (a) {
+				document.querySelectorAll('.hsv-agenda .hsv-fbar a').forEach(function (a) {
 					var u = new URL(a.href, window.location.href);
 					u.searchParams.set('maand', ym);
 					a.href = u.toString();
 				});
 			},
-			eventsSet: markSelected,
+			eventsSet: function () {
+				renderDots();
+				if (autoDay) {
+					var d = autoDay;
+					autoDay = null;
+					showDay(d, { force: true, noScroll: true });
+				} else {
+					markSelected();
+				}
+			},
 			windowResize: function () {
 				calendar.setOption('displayEventTime', !mobile.matches);
 				calendar.setOption('dayMaxEvents', mobile.matches ? false : 4);
+				renderDots();
+				markSelected();
 			}
 		});
 		calendar.render();
