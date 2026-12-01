@@ -368,6 +368,23 @@ function hsv_list_item( $post ) {
 	);
 }
 
+/**
+ * Waar een link naar een startlijst/uitslag heen gaat.
+ * Zonder eigen tekst en foto's heeft de losse pagina niets toe te voegen: dan direct naar
+ * het bestand (of anders de externe link). Geeft [ url, extern (bool) ].
+ */
+function hsv_list_item_target( $i ) {
+	if ( '' === $i['content'] && ! $i['images'] ) {
+		if ( $i['file_url'] ) {
+			return array( $i['file_url'], true );
+		}
+		if ( $i['link'] ) {
+			return array( $i['link'], true );
+		}
+	}
+	return array( $i['url'], false );
+}
+
 /* ------------------------------------------------------------------
  * Agenda-filters in de URL: ?weergave=maand&maand=2026-11&discipline=springen&soort=knhs-wedstrijd
  * ---------------------------------------------------------------- */

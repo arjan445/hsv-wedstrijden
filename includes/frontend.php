@@ -57,6 +57,18 @@ add_action( 'template_redirect', function () {
 	}
 }, 5 );
 
+/* Losse startlijst/uitslag zonder tekst en foto's: direct door naar het bestand of de link (ook voor oude links). */
+add_action( 'template_redirect', function () {
+	if ( ! is_singular( array( 'hsv_startlijst', 'hsv_uitslag' ) ) || current_user_can( 'edit_posts' ) ) {
+		return;
+	}
+	list( $href, $ext ) = hsv_list_item_target( hsv_list_item( get_queried_object() ) );
+	if ( $ext ) {
+		wp_redirect( $href, 302, 'HSV Wedstrijden' ); // phpcs:ignore WordPress.Security.SafeRedirect
+		exit;
+	}
+}, 6 );
+
 add_filter( 'wp_sitemaps_posts_query_args', function ( $args, $post_type ) {
 	if ( 'hsv_wedstrijd' === $post_type ) {
 		$args['meta_query'] = array( hsv_public_meta_query() );
