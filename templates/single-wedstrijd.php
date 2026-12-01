@@ -61,14 +61,14 @@ while ( have_posts() ) :
 				<aside class="hsv-single-side">
 					<?php ob_start(); ?>
 						<?php if ( $e['open'] && $e['signup_url'] ) : ?>
-							<a class="hsv-btn is-block" href="<?php echo esc_url( $e['signup_url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $e['signup_label'] ? $e['signup_label'] : 'Inschrijven' ); ?> ↗</a>
+							<a class="hsv-btn is-block" href="<?php echo esc_url( $e['signup_url'] ); ?>" target="_blank" rel="noopener"><?php echo esc_html( $e['signup_label'] ? $e['signup_label'] : 'Inschrijven' ); ?> <?php echo hsv_icon( 'ext' ); // phpcs:ignore ?></a>
 						<?php elseif ( $e['open'] && $e['signup_email'] ) : ?>
 							<a class="hsv-btn is-block" href="mailto:<?php echo esc_attr( antispambot( $e['signup_email'] ) ); ?>?subject=<?php echo rawurlencode( 'Inschrijving ' . $e['title'] ); ?>"><?php echo esc_html( $e['signup_label'] ? $e['signup_label'] : 'Inschrijven per e-mail' ); ?></a>
 						<?php elseif ( ! $e['past'] && ! $e['now'] && $e['closed'] ) : ?>
 							<span class="hsv-btn is-block is-disabled">Inschrijving gesloten</span>
 						<?php endif; ?>
 						<?php if ( $e['now'] && $e['live'] ) : ?>
-							<a class="hsv-btn is-block is-live" href="<?php echo esc_url( $e['live'] ); ?>" target="_blank" rel="noopener">Live uitslagen ↗</a>
+							<a class="hsv-btn is-block is-live" href="<?php echo esc_url( $e['live'] ); ?>" target="_blank" rel="noopener">Live uitslagen <?php echo hsv_icon( 'ext' ); // phpcs:ignore ?></a>
 						<?php endif; ?>
 						<?php if ( ! $e['past'] ) : ?>
 							<a class="hsv-link-strong" href="<?php echo esc_url( hsv_ical_url( $e['id'] ) ); ?>">+ toevoegen aan mijn agenda</a>
@@ -92,7 +92,7 @@ while ( have_posts() ) :
 			<div class="hsv-sticky-cta">
 				<div><strong>Inschrijving open</strong><?php echo $e['deadline'] ? '<span>tot ' . esc_html( hsv_date( $e['deadline'], 'j F' ) ) . '</span>' : ''; ?></div>
 				<?php $signup = hsv_signup_link( $e ); ?>
-				<a class="hsv-btn" href="<?php echo esc_url( $signup[0], array( 'http', 'https', 'mailto' ) ); ?>"<?php echo $signup[1]; // phpcs:ignore ?><?php echo $e['signup_label'] ? ' title="' . esc_attr( $e['signup_label'] ) . '"' : ''; ?>>Inschrijven<?php echo $signup[1] ? ' <span class="hsv-ext" aria-hidden="true">↗</span>' : ''; ?></a>
+				<a class="hsv-btn" href="<?php echo esc_url( $signup[0], array( 'http', 'https', 'mailto' ) ); ?>"<?php echo $signup[1]; // phpcs:ignore ?><?php echo $e['signup_label'] ? ' title="' . esc_attr( $e['signup_label'] ) . '"' : ''; ?>>Inschrijven<?php echo $signup[1] ? ' ' . hsv_icon( 'ext' ) : ''; ?></a>
 			</div>
 		<?php endif; ?>
 	</div>

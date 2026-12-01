@@ -28,7 +28,7 @@ $anchor = 'hsv_uitslag' === $args['type'] ? '#uitslagen' : '#startlijsten';
 	<ul class="hsv-result-items">
 		<?php foreach ( hsv_get_lists( $e['id'], $args['type'] ) as $u ) : $i = hsv_list_item( $u ); list( $href, $ext ) = hsv_list_item_target( $i ); ?>
 			<li>
-				<a href="<?php echo esc_url( $href ); ?>"<?php echo $ext ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $i['title'] ); ?><?php echo $ext ? ' <span class="hsv-ext" aria-hidden="true">↗</span>' : ''; ?></a>
+				<a href="<?php echo esc_url( $href ); ?>"<?php echo $ext ? ' target="_blank" rel="noopener"' : ''; ?>><?php echo esc_html( $i['title'] ); ?><?php echo $ext ? ' ' . hsv_icon( 'ext' ) : ''; ?></a>
 				<span class="hsv-tags">
 					<?php echo $i['file_url'] ? '<span>' . esc_html( strtoupper( $i['file_ext'] ) ) . '</span>' : ''; ?>
 					<?php echo $i['link'] ? '<span>link</span>' : ''; ?>

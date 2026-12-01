@@ -17,7 +17,7 @@ $host   = $i['link'] ? preg_replace( '/^www\./', '', (string) wp_parse_url( $i['
 				<a class="hsv-btn" href="<?php echo esc_url( $i['file_url'] ); ?>" target="_blank" rel="noopener">Download<?php echo isset( $labels[ $i['file_ext'] ] ) ? ' ' . esc_html( $labels[ $i['file_ext'] ] ) : ''; ?></a>
 			<?php endif; ?>
 			<?php if ( $i['link'] ) : ?>
-				<a class="hsv-btn is-ghost" href="<?php echo esc_url( $i['link'] ); ?>" target="_blank" rel="noopener">Bekijk op <?php echo esc_html( $host ? $host : 'externe site' ); ?> ↗</a>
+				<a class="hsv-btn is-ghost" href="<?php echo esc_url( $i['link'] ); ?>" target="_blank" rel="noopener">Bekijk op <?php echo esc_html( $host ? $host : 'externe site' ); ?> <?php echo hsv_icon( 'ext' ); // phpcs:ignore ?></a>
 			<?php endif; ?>
 		</div>
 	</div>

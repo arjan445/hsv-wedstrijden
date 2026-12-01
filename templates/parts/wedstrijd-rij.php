@@ -39,7 +39,7 @@ $meta        = array_filter( array( $e['time_label'], $e['voor'], $e['location']
 		<?php endif; ?>
 		<?php $signup = hsv_signup_link( $e ); ?>
 		<?php if ( $signup ) : ?>
-			<a class="hsv-btn" href="<?php echo esc_url( $signup[0], array( 'http', 'https', 'mailto' ) ); ?>"<?php echo $signup[1]; // phpcs:ignore ?><?php echo $e['signup_label'] ? ' title="' . esc_attr( $e['signup_label'] ) . '"' : ''; ?>>Inschrijven<?php echo $signup[1] ? ' <span class="hsv-ext" aria-hidden="true">↗</span>' : ''; ?></a>
+			<a class="hsv-btn" href="<?php echo esc_url( $signup[0], array( 'http', 'https', 'mailto' ) ); ?>"<?php echo $signup[1]; // phpcs:ignore ?><?php echo $e['signup_label'] ? ' title="' . esc_attr( $e['signup_label'] ) . '"' : ''; ?>>Inschrijven<?php echo $signup[1] ? ' ' . hsv_icon( 'ext' ) : ''; ?></a>
 		<?php endif; ?>
 	</div>
 </article>

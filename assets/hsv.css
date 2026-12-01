@@ -287,7 +287,9 @@ a.hsv-busy:hover { background: #eef2e6; }
 .hsv-ov-cols .hsv-result-head .hsv-date { flex-basis: 64px; width: 64px; height: 64px; }
 .hsv-ov-cols .hsv-result-group:first-of-type { padding-top: 8px; }
 @media (max-width: 860px) { .hsv-ov-cols { grid-template-columns: 1fr; } }
-.hsv-ext { font-size: .85em; opacity: .7; }
+.hsv-icon { display: inline-block; width: .95em; height: .95em; vertical-align: -.1em; flex: 0 0 auto; }
+.hsv-btn .hsv-icon { opacity: .85; }
+.hsv-result-items .hsv-icon { opacity: .6; margin-left: 2px; }
 
 /* Filterbalk agenda: uitklapmenu's */
 .hsv-fbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
